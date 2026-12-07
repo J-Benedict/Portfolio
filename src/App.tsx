@@ -8,6 +8,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsTimeline } from './components/ProjectsTimeline';
+import { ResumeModal } from './components/ResumeModal';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { ThemeMode } from './components/ThemeToggle';
 import {
@@ -38,6 +39,7 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -127,7 +129,10 @@ export function App() {
           zIndex={10}
           className="bg-slate-50 dark:bg-[#090d16]"
         >
-          <Hero onCopyEmail={() => void handleCopyEmail()} />
+          <Hero
+            onCopyEmail={() => void handleCopyEmail()}
+            onOpenResume={() => setIsResumeOpen(true)}
+          />
         </CurtainSection>
 
         <CurtainSection
@@ -183,6 +188,11 @@ export function App() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
       />
 
       {/* Clipboard & Form Toast Feedback */}

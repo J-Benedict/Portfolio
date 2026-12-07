@@ -13,6 +13,8 @@ export interface ProfileData {
   availabilityBadge: string;
   email: string;
   phone: string;
+  profileImage: string;
+  resumeFile: string;
   socials: {
     github: string;
     githubUsername: string;
@@ -81,6 +83,8 @@ export const PROFILE: ProfileData = {
   availabilityBadge: 'BSCS Intelligent Systems • Class of 2027',
   email: 'johnbenedict.hornilla@gmail.com',
   phone: '09772540314',
+  profileImage: 'profile.jpg',
+  resumeFile: 'John_Benedict_Hornilla_Resume.pdf',
   socials: {
     github: 'https://github.com/J-Benedict',
     githubUsername: 'J-Benedict',
