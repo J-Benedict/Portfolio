@@ -41,11 +41,6 @@ export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
-  const projectsAnchorRef = useRef<HTMLDivElement>(null);
-  const skillsAnchorRef = useRef<HTMLDivElement>(null);
-  const credentialsAnchorRef = useRef<HTMLDivElement>(null);
-  const contactAnchorRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
@@ -129,7 +124,6 @@ export function App() {
       <div className="relative">
         <CurtainSection
           id="about"
-          nextAnchorRef={projectsAnchorRef}
           zIndex={10}
           className="bg-slate-50 dark:bg-[#090d16]"
         >
@@ -138,8 +132,6 @@ export function App() {
 
         <CurtainSection
           id="projects"
-          anchorRef={projectsAnchorRef}
-          nextAnchorRef={skillsAnchorRef}
           zIndex={20}
           isOverlayCurtain
           className="bg-white dark:bg-[#090d16]"
@@ -155,8 +147,6 @@ export function App() {
 
         <CurtainSection
           id="skills"
-          anchorRef={skillsAnchorRef}
-          nextAnchorRef={credentialsAnchorRef}
           zIndex={30}
           isOverlayCurtain
           className="bg-slate-100 dark:bg-[#0b101c]"
@@ -169,8 +159,6 @@ export function App() {
 
         <CurtainSection
           id="credentials"
-          anchorRef={credentialsAnchorRef}
-          nextAnchorRef={contactAnchorRef}
           zIndex={40}
           isOverlayCurtain
           className="bg-slate-50 dark:bg-[#090d16]"
@@ -180,8 +168,8 @@ export function App() {
 
         <CurtainSection
           id="contact"
-          anchorRef={contactAnchorRef}
           zIndex={45}
+          isLast
           isOverlayCurtain
           className="bg-slate-100 dark:bg-[#070b13]"
         >
