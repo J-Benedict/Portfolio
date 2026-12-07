@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="jbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#090d16" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#jbGrad)" stroke-width="2.5" stroke-opacity="0.8" />
+  <path d="M24 19V37C24 41.4183 20.4183 45 16 45H14" stroke="url(#jbGrad)" stroke-width="4" stroke-linecap="round" />
+  <path d="M32 19H42C45.3137 19 48 21.6863 48 25C48 27.6 46.35 29.8 44.05 30.65C47.05 31.35 49.25 34.05 49.25 37.25C49.25 41.53 45.78 45 41.5 45H32V19Z" stroke="#f8fafc" stroke-width="3.6" stroke-linejoin="round" />
+  <line x1="32" y1="31" x2="43" y2="31" stroke="url(#jbGrad)" stroke-width="3.4" stroke-linecap="round" />
+</svg>
