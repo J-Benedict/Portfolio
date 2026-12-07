@@ -163,7 +163,7 @@ export const PROJECTS: ProjectItem[] = [
       'Python',
       'SQL',
     ],
-    repoUrl: 'https://github.com/J-Benedict',
+    repoUrl: 'https://github.com/J-Benedict/VAlumni',
   },
   {
     id: 'fsl-alphabet-recognition',
@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['Python', 'OpenCV', 'NumPy', 'Computer Vision'],
     relatedSkills: ['Python', 'OpenCV', 'NumPy'],
-    repoUrl: 'https://github.com/J-Benedict',
+    repoUrl: 'https://github.com/J-Benedict/FSL-Alphabet-Recognition-CSST106-Rhodes_Island',
   },
   {
     id: 'get-goods-ecommerce',
@@ -206,7 +206,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['Flutter', 'Dart', 'HTML5', 'CSS3', 'MySQL'],
     relatedSkills: ['Flutter', 'Dart', 'HTML5', 'CSS3', 'MySQL', 'SQL'],
-    repoUrl: 'https://github.com/J-Benedict',
+    repoUrl: 'https://github.com/J-Benedict/appgetgoods',
   },
 ];
 

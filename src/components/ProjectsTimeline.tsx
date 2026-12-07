@@ -20,6 +20,7 @@ import {
   ProjectItem,
   projectMatchesSkill,
 } from '../data/portfolio';
+import { GitHubActivity } from './GitHubActivity';
 
 interface ProjectsTimelineProps {
   activeCategory: ProjectFilterCategory;
@@ -108,7 +109,6 @@ export function ProjectsTimeline({
 
   return (
     <section
-      id="projects"
       className="border-b border-slate-200/70 py-20 sm:py-24 dark:border-slate-800/70"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -444,6 +444,9 @@ export function ProjectsTimeline({
             </div>
           )}
         </div>
+
+        {/* GitHub Activity Contribution Graph */}
+        <GitHubActivity />
       </div>
     </section>
   );

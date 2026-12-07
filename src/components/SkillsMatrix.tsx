@@ -48,10 +48,7 @@ export function SkillsMatrix({
     : [];
 
   return (
-    <section
-      id="skills"
-      className="border-b border-slate-200/70 bg-slate-100/50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-slate-950/40"
-    >
+    <section className="flex min-h-[calc(100vh-4rem)] flex-col justify-center border-b border-slate-200/70 bg-slate-100 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-[#0b101c]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { ContactFooter } from './components/ContactFooter';
 import { Credentials } from './components/Credentials';
+import { CurtainSection } from './components/CurtainSection';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
@@ -39,6 +40,11 @@ export function App() {
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  const projectsAnchorRef = useRef<HTMLDivElement>(null);
+  const skillsAnchorRef = useRef<HTMLDivElement>(null);
+  const credentialsAnchorRef = useRef<HTMLDivElement>(null);
+  const contactAnchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -102,9 +108,7 @@ export function App() {
       }
     }
 
-    showToast(
-      copied ? `Copied ${email} to clipboard` : `Email: ${email}`,
-    );
+    showToast(copied ? `Copied ${email} to clipboard` : `Email: ${email}`);
   }, [showToast]);
 
   const handleSelectSkill = useCallback((skill: string | null) => {
@@ -122,33 +126,78 @@ export function App() {
     <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#090d16] dark:text-slate-100">
       <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
 
-      <main>
-        <Hero onCopyEmail={() => void handleCopyEmail()} />
+      <div className="relative">
+        <CurtainSection
+          id="about"
+          nextAnchorRef={projectsAnchorRef}
+          zIndex={10}
+          className="bg-slate-50 dark:bg-[#090d16]"
+        >
+          <Hero onCopyEmail={() => void handleCopyEmail()} />
+        </CurtainSection>
 
-        <ProjectsTimeline
-          activeCategory={activeProjectCategory}
-          onCategoryChange={setActiveProjectCategory}
-          highlightedSkill={highlightedSkill}
-          onClearSkill={() => setHighlightedSkill(null)}
-          onSelectProject={setSelectedProject}
-        />
+        <CurtainSection
+          id="projects"
+          anchorRef={projectsAnchorRef}
+          nextAnchorRef={skillsAnchorRef}
+          zIndex={20}
+          isOverlayCurtain
+          className="bg-white dark:bg-[#090d16]"
+        >
+          <ProjectsTimeline
+            activeCategory={activeProjectCategory}
+            onCategoryChange={setActiveProjectCategory}
+            highlightedSkill={highlightedSkill}
+            onClearSkill={() => setHighlightedSkill(null)}
+            onSelectProject={setSelectedProject}
+          />
+        </CurtainSection>
 
-        <SkillsMatrix
-          highlightedSkill={highlightedSkill}
-          onSelectSkill={handleSelectSkill}
-        />
+        <CurtainSection
+          id="skills"
+          anchorRef={skillsAnchorRef}
+          nextAnchorRef={credentialsAnchorRef}
+          zIndex={30}
+          isOverlayCurtain
+          className="bg-slate-100 dark:bg-[#0b101c]"
+        >
+          <SkillsMatrix
+            highlightedSkill={highlightedSkill}
+            onSelectSkill={handleSelectSkill}
+          />
+        </CurtainSection>
 
-        <Credentials />
-      </main>
+        <CurtainSection
+          id="credentials"
+          anchorRef={credentialsAnchorRef}
+          nextAnchorRef={contactAnchorRef}
+          zIndex={40}
+          isOverlayCurtain
+          className="bg-slate-50 dark:bg-[#090d16]"
+        >
+          <Credentials />
+        </CurtainSection>
 
-      <ContactFooter onCopyEmail={() => void handleCopyEmail()} />
+        <CurtainSection
+          id="contact"
+          anchorRef={contactAnchorRef}
+          zIndex={45}
+          isOverlayCurtain
+          className="bg-slate-100 dark:bg-[#070b13]"
+        >
+          <ContactFooter
+            onCopyEmail={() => void handleCopyEmail()}
+            onShowToast={showToast}
+          />
+        </CurtainSection>
+      </div>
 
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
 
-      {/* Clipboard Toast Feedback */}
+      {/* Clipboard & Form Toast Feedback */}
       <AnimatePresence>
         {toastMessage && (
           <motion.div
@@ -158,7 +207,7 @@ export function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-xl dark:bg-slate-800"
+            className="fixed right-5 bottom-5 z-[60] flex items-center gap-2.5 rounded-xl border border-emerald-500/40 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-xl dark:bg-slate-800"
           >
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>{toastMessage}</span>

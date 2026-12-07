@@ -10,10 +10,7 @@ import { CERTIFICATIONS, EDUCATION } from '../data/portfolio';
 
 export function Credentials() {
   return (
-    <section
-      id="credentials"
-      className="border-b border-slate-200/70 py-20 sm:py-24 dark:border-slate-800/70"
-    >
+    <section className="flex min-h-[calc(100vh-4rem)] flex-col justify-center border-b border-slate-200/70 bg-slate-50 py-20 sm:py-24 dark:border-slate-800/70 dark:bg-[#090d16]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">

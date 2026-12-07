@@ -27,10 +27,7 @@ export function Hero({ onCopyEmail }: HeroProps) {
   };
 
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden border-b border-slate-200/70 bg-grid-pattern py-16 sm:py-24 dark:border-slate-800/70"
-    >
+    <section className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-center overflow-hidden border-b border-slate-200/70 bg-grid-pattern py-16 sm:py-24 dark:border-slate-800/70">
       {/* Ambient backdrop glow */}
       <div
         aria-hidden="true"
